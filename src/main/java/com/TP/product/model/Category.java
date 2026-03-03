@@ -1,7 +1,7 @@
 package com.TP.product.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 import java.util.List;
 
@@ -13,10 +13,9 @@ public class Category {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank(message = "Le nom est obligatoire")
-    @Column(unique = true)
     private String name;
 
     @OneToMany(mappedBy = "category")
+    @JsonIgnore // TRÈS IMPORTANT : Empêche l'erreur de boucle infinie sur Postman
     private List<Product> products;
 }

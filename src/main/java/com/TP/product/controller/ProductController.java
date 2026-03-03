@@ -20,26 +20,22 @@ public class ProductController {
 
     @GetMapping
     public ResponseEntity<List<Product>> getAll() {
-        List<Product> products = service.getAll();
-        return ResponseEntity.ok(products);
+        return ResponseEntity.ok(service.getAll());
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<Product> getById(@PathVariable Long id) {
-        Product product = service.getById(id);
-        return ResponseEntity.ok(product);
+        return ResponseEntity.ok(service.getById(id));
     }
 
     @PostMapping
     public ResponseEntity<Product> create(@Valid @RequestBody Product product) {
-        Product created = service.create(product);
-        return ResponseEntity.status(HttpStatus.CREATED).body(created);
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.create(product));
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<Product> update(@PathVariable Long id, @Valid @RequestBody Product product) {
-        Product updated = service.update(id, product);
-        return ResponseEntity.ok(updated);
+        return ResponseEntity.ok(service.update(id, product));
     }
 
     @DeleteMapping("/{id}")
